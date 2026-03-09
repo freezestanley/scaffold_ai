@@ -1,0 +1,17 @@
+{
+  "name": "@platform/tailwind-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "tailwindcss": "^4.1.16"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/platform.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  }
+}

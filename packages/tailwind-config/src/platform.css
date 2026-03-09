@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-platform-shell: #f8fafc;
+  --color-platform-panel: #ffffff;
+  --color-platform-border: #e2e8f0;
+  --color-platform-brand: #0f766e;
+  --color-platform-ink: #0f172a;
+  --radius-platform-card: 1rem;
+}

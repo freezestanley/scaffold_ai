@@ -1,0 +1,10 @@
+{
+  "name": "@tooling/create-module",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "create": "node --import tsx src/index.ts"
+  }
+}
