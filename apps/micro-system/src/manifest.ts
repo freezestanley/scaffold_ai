@@ -12,6 +12,11 @@ export const manifest = defineManifest({
         key: "system.home",
         title: "System Home",
         path: "/system"
+      },
+      {
+        key: "system.roles",
+        title: "Role Center",
+        path: "/system/roles"
       }
     ],
     permissions: ["system.users.view", "system.users.edit"]

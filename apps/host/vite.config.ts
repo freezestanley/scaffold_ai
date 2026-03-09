@@ -10,15 +10,15 @@ export default defineConfig({
     federation({
       name: "host",
       remotes: {
-        micro_system: "http://localhost:5174/assets/remoteEntry.js"
+        micro_system: "http://127.0.0.1:42174/assets/remoteEntry.js"
       },
       filename: "remoteEntry.js",
       shared: ["react", "react-dom", "react-router-dom", "antd", "zustand"]
     })
   ],
   server: {
-    port: 5173,
-    origin: "http://localhost:5173"
+    port: 42173,
+    origin: "http://127.0.0.1:42173"
   },
   build: {
     target: "chrome89"

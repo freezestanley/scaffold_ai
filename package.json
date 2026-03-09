@@ -6,13 +6,16 @@
     "node": ">=22.0.0"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.29.7",
     "@originjs/vite-plugin-federation": "latest",
+    "@playwright/test": "^1.55.0",
     "@testing-library/react": "^16.3.0",
     "@tailwindcss/vite": "^4.1.16",
     "@vitejs/plugin-react": "^5.1.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
+    "dependency-cruiser": "^16.10.4",
     "jsdom": "^27.0.1",
     "tsx": "^4.20.6",
     "vite": "^7.3.1",
@@ -20,9 +23,14 @@
     "vitest": "^3.2.0"
   },
   "scripts": {
-    "lint": "pnpm -r --if-present lint",
+    "changeset": "changeset",
+    "check:boundaries": "depcruise --config dependency-cruiser.cjs apps packages tooling --output-type err-long",
+    "e2e": "playwright test",
+    "validate:manifests": "node --import tsx tooling/manifest-validator/src/cli.ts",
+    "lint": "pnpm check:boundaries && pnpm validate:manifests && pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
-    "build": "pnpm -r --if-present build"
+    "build": "pnpm -r --if-present build",
+    "version-packages": "changeset version"
   }
 }

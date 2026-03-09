@@ -18,8 +18,8 @@ export default defineConfig({
     })
   ],
   server: {
-    port: 5174,
-    origin: "http://localhost:5174"
+    port: 42174,
+    origin: "http://127.0.0.1:42174"
   },
   build: {
     target: "chrome89"

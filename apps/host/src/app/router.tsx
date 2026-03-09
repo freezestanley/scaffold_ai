@@ -1,9 +1,11 @@
-import { Card, Space, Statistic, Typography } from "antd";
+import { Card, Skeleton, Space, Statistic, Typography } from "antd";
+import { Suspense } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import { AppShell } from "@platform/ui";
 
 import { hostMenuItems, resolveActiveMenuKey } from "./registry";
+import { remoteRouteRegistry } from "./remote-loader";
 import { LocalPluginDemo } from "../plugins/local-plugin-demo";
 
 function WorkbenchPage() {
@@ -46,6 +48,23 @@ export function AppRouter() {
       <Routes>
         <Route path="/" element={<WorkbenchPage />} />
         <Route path="/plugins/local-demo" element={<LocalPluginDemo />} />
+        {remoteRouteRegistry.map((remoteRoute) => (
+          (() => {
+            const RemoteComponent = remoteRoute.component;
+
+            return (
+              <Route
+                key={remoteRoute.key}
+                path={`${remoteRoute.routePath}/*`}
+                element={
+                  <Suspense fallback={<Skeleton active paragraph={{ rows: 4 }} />}>
+                    <RemoteComponent />
+                  </Suspense>
+                }
+              />
+            );
+          })()
+        ))}
       </Routes>
     </AppShell>
   );

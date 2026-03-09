@@ -17,7 +17,7 @@
     "storybook": "^10.2.0"
   },
   "scripts": {
-    "storybook": "storybook dev -p 6006 --ci",
+    "storybook": "storybook dev -p 46006 --ci --host 127.0.0.1",
     "build-storybook": "storybook build",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   }

@@ -3,6 +3,7 @@ import type { MenuProps } from "antd";
 import type { MenuCapability } from "@platform/shared-types";
 
 import { backendPolicy } from "./mocks/backend-policy";
+import { remoteApps } from "./remote-loader";
 import { manifest as localPluginManifest } from "../plugins/local-plugin-demo/manifest";
 
 const declaredHostMenus: MenuCapability[] = [
@@ -11,7 +12,8 @@ const declaredHostMenus: MenuCapability[] = [
     title: "Workbench",
     path: "/"
   },
-  ...localPluginManifest.capabilities.menus
+  ...localPluginManifest.capabilities.menus,
+  ...remoteApps.flatMap((remoteApp) => remoteApp.menus)
 ];
 
 export function buildVisibleMenus(menus: MenuCapability[], allowed: string[]): MenuCapability[] {
